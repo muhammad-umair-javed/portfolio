@@ -10,7 +10,7 @@
   org: BRIDGE, ERASMUS+ CBHE project
   period: "August 2026"
   summary: "Prototyped computed torque control in MATLAB for Dexter 6 Pro. Exported the URDF from SOLIDWORKS, implemented the algorithm in MATLAB and Simulink, and wrote step-by-step manuals for reproducing the workflow on any robot. Assisted in a workshop run by HCRL."
-  projects: ["Computed Toruqe Control on Dexter 6 pro"]
+  projects: []
 
 - role: AI intern
   org: ProjectZ

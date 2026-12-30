@@ -11,8 +11,8 @@ period: July 2026 to present
 platform: Dexter 6 Pro with an Intel RealSense D435i depth camera
 tools: [ROS 2 Humble, Gazebo Fortress, MoveIt 2, MoveIt Task Constructor, ros2_control, AprilTag, MediaPipe, C++, Python]
 role: Team lead of the final year project. I implemented the handover pipeline in simulation and on the arm.
-hero: handover/handover_hardware.png
-hero_alt: Dexter 6 Pro handing a box to a person
+hero: handover/handover_real_arm.jpg
+hero_alt: Dexter 6 Pro lowering a small box into a person's open hand
 hero_caption: The Dexter 6 Pro handing a box over on the real arm.
 video: handover/handover_demo.mp4
 video_caption: The handover in simulation and on the real arm.
@@ -38,6 +38,8 @@ The arm hands a box to a person. The D435i camera finds the box by the AprilTag 
 - A manager node that chooses which box and which handover target to use, and refreshes the planning scene before each pick.
 - The pick and the handover as one MTC task.
 - A workaround for the gripper in simulation: Gazebo Fortress did not support its mimic joints, so the coupled joints are commanded directly.
+
+![The hardware setup: depth camera, Dexter 6 Pro, computer and the box with its AprilTag](media/handover/handover_hardware.png)
 
 ![The handover setup in Gazebo](media/handover/gazebo_world.png)
 
