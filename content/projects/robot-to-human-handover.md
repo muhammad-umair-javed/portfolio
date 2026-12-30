@@ -2,6 +2,7 @@
 title: Robot-to-human object handover
 one_liner: The Dexter 6 Pro picks up a small object and hands it to a person, using a depth camera to find the object and the hand. Built and tested in simulation and on the real arm.
 short: A 6-DOF arm finds an open hand with a depth camera and brings an object to it.
+clip: clips/handover.mp4
 thumb: thumbs/robot-to-human-handover.jpg
 status: ongoing
 period: September 2026 to present
