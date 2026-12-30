@@ -1,6 +1,8 @@
 ---
 title: UR5 control from MATLAB over ROS 2
 one_liner: A two-way link between MATLAB and Simulink and a simulated UR5 in Gazebo, with analytical inverse kinematics and joint-space trajectories.
+short: MATLAB plans the motion of a simulated UR5 and sends it over ROS 2.
+thumb: thumbs/ur5-matlab-ros2-bridge.jpg
 status: complete
 period: Spring 2026
 areas: [control, manipulation]

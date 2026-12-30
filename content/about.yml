@@ -6,10 +6,10 @@ education:
 
 platforms:
   - name: Dexter 6 Pro
-    image: pick-and-place/dexter_pnp.jpeg
+    image: thumbs/vision-guided-pick-and-place.jpg
     text: "A lightweight 6-DOF collaborative arm developed at HCRL, with a 3 kg payload and a 750 mm workspace. I work on its ROS 2 software."
   - name: SO101
-    image: so101/so101.jpg
+    image: thumbs/so101.jpg
     text: "An open-source low-cost arm for learning-based robotics. I built one from 3D printed parts, configured it, and set up teleoperation with a leader arm for data collection."
 skills:
   Programming: [C/C++, Python, MATLAB]
@@ -47,8 +47,8 @@ leadership:
   - role: Project exhibitor, ICOSST
     period: December 2026
     detail: "Demonstrated the Dexter 6 Pro at the International Conference on Open Source Systems and Technologies on behalf of HCRL."
-    image: icosst/icosst.jpg
-    image_alt: The Dexter 6 Pro exhibit at ICOSST
+    image: thumbs/icosst.jpg
+    image_alt: Umair next to the Dexter 6 Pro at ICOSST
   - role: Team Lead, CANSAT team
     period: October 2025
     detail: "Led the team that won the Hidden Gem Award."

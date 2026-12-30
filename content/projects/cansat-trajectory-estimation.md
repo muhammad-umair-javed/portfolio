@@ -1,6 +1,8 @@
 ---
 title: CanSat 2D trajectory estimation
 one_liner: Ground-station software that estimates a CanSat's 2D path from noisy IMU data using a Kalman filter and double integration.
+short: A Kalman filter turns noisy IMU data into a live 2D path. Hidden Gem Award.
+thumb: thumbs/cansat-trajectory-estimation.jpg
 status: complete
 period: October 2025
 areas: [estimation]

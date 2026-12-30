@@ -1,6 +1,8 @@
 ---
 title: Beam balancing with two BLDC motors
 one_liner: A center-pivoted beam held level by two BLDC motors, with a PID controller running bare metal on a TM4C123GH6PM.
+short: Two BLDC motors hold a beam level with bare metal PID control.
+thumb: thumbs/beam-balancing.jpg
 status: complete
 period: Fall 2025
 areas: [control, embedded]

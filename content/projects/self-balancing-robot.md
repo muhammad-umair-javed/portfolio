@@ -1,6 +1,8 @@
 ---
 title: Self-balancing robot in ROS 2 and Gazebo
 one_liner: A two-wheeled robot that balances itself with an IMU and a PID controller. I built the simulation, and the team also built a hardware version.
+short: A two-wheeled robot stays upright with an IMU and a PID controller.
+thumb: thumbs/self-balancing-robot.jpg
 status: complete
 period: Spring 2026
 areas: [control]

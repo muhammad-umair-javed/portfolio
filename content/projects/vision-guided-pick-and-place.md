@@ -1,12 +1,14 @@
 ---
 title: Vision-guided pick and place for test tube sorting
 one_liner: A ROS 2 pipeline that detects test tubes with a camera and sorts them with a 6-DOF arm, built on MoveIt Task Constructor.
+short: A camera finds test tubes and the arm sorts them, in simulation and on hardware.
+thumb: thumbs/vision-guided-pick-and-place.jpg
 status: complete
 period: July 2026 to September 2026
 areas: [manipulation, perception]
 contexts: [hcrl]
 featured: true
-order: 2
+order: 3
 period: July 2026 to September 2026
 platform: Dexter 6 Pro, a collaborative arm developed at HCRL
 tools: [ROS 2 Humble, MoveIt 2, MoveIt Task Constructor, ros2_control, YOLO, OpenCV, C++, Python]
