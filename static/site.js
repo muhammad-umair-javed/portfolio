@@ -2,10 +2,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = v => Math.max(0, Math.min(1, v));
 
-  // Motion can be paused with the footer button. The choice is remembered.
-  const button = document.getElementById('motion');
-  const stored = { get() { try { return localStorage.getItem('motion'); } catch { return null; } }, set(v) { try { localStorage.setItem('motion', v); } catch {} } };
-  let moving = stored.get() ? stored.get() === 'on' : !reduced.matches;
+  // Motion always runs, except for visitors whose device asks for reduced motion.
+  let moving = !reduced.matches;
 
   // Background: a fine dot grid with a slow wave passing through it.
   const canvas = document.getElementById('bg'), ctx = canvas.getContext('2d');
@@ -110,21 +108,13 @@
   const clipWatch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)); syncClips(); }, { threshold: .25 });
   clips.forEach(v => clipWatch.observe(v));
 
-  function setMotion(on) {
-    moving = on;
-    button.textContent = on ? 'Pause motion' : 'Play motion';
-    start();
-    syncClips();
-  }
-  button.hidden = false;
-  button.addEventListener('click', () => { setMotion(!moving); stored.set(moving ? 'on' : 'off'); });
-  reduced.addEventListener('change', () => { setMotion(!reduced.matches); onScroll(); });
+  reduced.addEventListener('change', () => { moving = !reduced.matches; start(); syncClips(); onScroll(); });
   document.addEventListener('visibilitychange', () => { start(); syncClips(); });
   addEventListener('scroll', () => { onScroll(); if (!moving && home) draw(); }, { passive: true });
   new ResizeObserver(resize).observe(canvas);
   if (pin) pin.addEventListener('focusin', e => { if (e.target.matches(':focus-visible') && p > .2) scrollTo(0, 0); });
   resize();
-  setMotion(moving);
+  start();
 
   // Sections fade in once.
   const reveal = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
