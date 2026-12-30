@@ -7,6 +7,8 @@ Reads everything in content/ and writes the finished site to site/.
     python build.py --strict   build, exit with an error if there are warnings
 """
 import datetime
+import functools
+import hashlib
 import re
 import shutil
 import sys
@@ -90,6 +92,24 @@ def split_sections(html):
     sections += [{"title": t, "html": h} for t, h in zip(parts[1::2], parts[2::2])]
     main = [s for s in sections if not s["title"] or s["title"].lower() in MAIN_SECTIONS]
     return main, [s for s in sections if s not in main]
+
+
+@functools.lru_cache(maxsize=None)
+def version(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+LOCAL_FILE = re.compile(r'((?:src|href|poster)=")((?:\.\./)*)((?:media/|assets/[^"/]+\.(?:css|js))[^"?#]*)"')
+
+
+def add_versions(html):
+    """Adds ?v=<hash> to styles, scripts and media, so browsers never show an old copy."""
+
+    def repl(m):
+        path = OUT / m.group(3)
+        return f'{m.group(1)}{m.group(2)}{m.group(3)}?v={version(path)}"' if path.is_file() else m.group(0)
+
+    return LOCAL_FILE.sub(repl, html)
 
 
 def split_frontmatter(text, name):
@@ -214,6 +234,7 @@ def main():
     def render(template, out_rel, **ctx):
         root = "../" * out_rel.count("/")
         html = env.get_template(template).render(root=root, **ctx)
+        html = add_versions(html)
         target = OUT / out_rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
