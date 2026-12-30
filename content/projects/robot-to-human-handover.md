@@ -13,7 +13,7 @@ order: 2
 platform: Dexter 6 Pro with an Intel RealSense D435i depth camera
 tools: [ROS 2 Humble, Gazebo Fortress, MoveIt 2, MoveIt Task Constructor, MoveIt Servo, Ruckig, ros2_control, AprilTag, MediaPipe, C++, Python]
 role: Team lead of the final year project. I am responsible for perception and handover, and implemented the pipeline in simulation and on the arm.
-hero: handover/handover_real_arm.jpg
+hero: handover/handover_real_arm.png
 hero_alt: Dexter 6 Pro placing an orange cube into a person's open hand
 hero_caption: The Dexter 6 Pro handing over a cube on the real arm.
 video: handover/handover_demo.mp4
