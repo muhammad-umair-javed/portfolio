@@ -2,6 +2,7 @@
 title: Computed torque control of the Dexter 6 Pro
 one_liner: A model of the lab's 6-DOF arm in Simscape Multibody, built from its CAD export, with computed torque control in MATLAB and Simulink.
 status: simulation
+period: July 2026 to August 2026
 areas: [control, manipulation]
 contexts: [bridge]
 featured: false
