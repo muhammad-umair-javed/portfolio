@@ -2,8 +2,7 @@
 title: Imitation learning on the SO101 arm
 one_liner: A low-cost arm that learns pick and place from teleoperated demonstrations, using an ACT policy and a single top camera.
 short: A low-cost arm learns pick and place from demonstrations with an ACT policy.
-clip: clips/so101.mp4
-thumb: clips/so101.jpg
+thumb: thumbs/so101-imitation-learning.jpg
 status: complete
 areas: [learning, manipulation]
 contexts: []
@@ -12,7 +11,7 @@ order: 1
 platform: SO101, an open-source arm built from 3D printed parts, with a leader arm for teleoperation
 tools: [ACT (Action Chunking with Transformers), Imitation learning, Teleoperation, Python]
 role: Built and configured the arms, collected the demonstrations, then trained and evaluated the policy on hardware.
-hero: so101/so101.png
+hero: so101/so101.jpg
 hero_alt: The orange SO101 arm holding a dark block above a round white tray
 hero_caption: The SO101 arm placing a block into a tray.
 video: so101/so101_pick_and_place.mp4

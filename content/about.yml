@@ -9,7 +9,7 @@ platforms:
     image: thumbs/vision-guided-pick-and-place.jpg
     text: "A lightweight 6-DOF collaborative arm developed at HCRL, with a 3 kg payload and a 750 mm workspace. I work on its ROS 2 software."
   - name: SO101
-    image: thumbs/so101.jpg
+    image: thumbs/so101-imitation-learning.jpg
     text: "An open-source low-cost arm for learning-based robotics. I built one from 3D printed parts, configured it, and set up teleoperation with a leader arm for data collection."
 skills:
   Programming: [C/C++, Python, MATLAB]
