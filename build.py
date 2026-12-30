@@ -149,11 +149,17 @@ def load_projects(cfg):
         md.reset()
         html, body_images = pull_images(md.convert(body), path.name)
         p["main"], p["details"] = split_sections(html)
+        # The picture on the project's card is also the first one inside the project:
+        # as the cover of the video when the card plays a clip, else as the main picture.
         media = []
-        if p["video"]:
-            media.append({"file": p["video"], "caption": p.get("video_caption")})
         if p["hero"]:
             media.append({"file": p["hero"], "caption": p.get("hero_caption"), "alt": p.get("hero_alt")})
+        if p["video"]:
+            media.append({"file": p["video"], "caption": p.get("video_caption")})
+        if p["clip"] and p["video"]:
+            media.reverse()
+        if media and p["thumb"]:
+            media[0]["cover"] = p["thumb"]
         media += body_images
         media += [g for g in p.get("gallery") or [] if media_ok(g.get("file"), path.name)]
         for m in media:

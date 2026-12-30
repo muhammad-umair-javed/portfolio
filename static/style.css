@@ -93,6 +93,8 @@ nav a[aria-current] { color: var(--ink); }
 .crumb a { display: inline-block; padding-block: 6px; }
 .deck { margin-top: 14px; max-width: 36em; font-size: 20px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 34px 26px; }
+/* two or four items: two per row, at the same size as in rows of three */
+.pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 712px; }
 .media video { object-fit: contain; background: var(--ink); }
 .zoom { display: block; cursor: zoom-in; }
 figcaption { margin-top: 8px; font-size: 15.5px; line-height: 1.4; color: var(--muted); }
