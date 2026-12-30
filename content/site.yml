@@ -1,9 +1,11 @@
 name: Muhammad Umair Javed
 title: Muhammad Umair Javed, Robotics
-description: Robotics software developer with hands-on experience in prototyping and deploying AI and vision pipelines on hardware. Mechatronics and Control Engineering student at UET Lahore.
+description: Human-robot collaboration, manipulation and robot learning. Projects by Muhammad Umair Javed, Mechatronics and Control Engineering student at UET Lahore.
 
 intro:
-  - "Robotics software developer with hands-on experience in prototyping and deploying AI and vision pipelines on hardware. He is currently exploring embodied AI, from classical methods to learning-based techniques. He is studying for a BS in Mechatronics and Control Engineering at the University of Engineering and Technology (UET), Lahore."
+  - "I work on human-robot collaboration. I am a final-year Mechatronics and Control Engineering student at the University of Engineering and Technology (UET), Lahore, and I build manipulation and perception systems in ROS 2 and test them on real arms."
+  - "My current work is robot-to-human object handover on a 6-DOF collaborative arm. It works for the cases I planned for. I want to study learning-based methods, including vision-language-action (VLA) models, so that a robot can adapt to different objects, hand poses and people who are not ready to receive, while staying safe."
+  - "I am looking for research positions and graduate study in robotics."
 
 # Fill these in. Empty values are hidden on the site.
 email: "muhammad.umair.javed.mct@gmail.com"
@@ -15,6 +17,7 @@ photo: profile.jpeg
 
 areas:
   manipulation: Manipulation
+  learning: Robot learning
   perception: Perception
   control: Control
   estimation: Estimation

@@ -27,6 +27,13 @@
   </section>
   {% endif %}
   <div class="body">{{ p.body_html|safe }}</div>
+  {% if p.gallery %}
+  <section>
+    <h2>More from this project</h2>
+    {% for g in p.gallery %}<figure>{% if g.is_video %}<video controls preload="metadata" playsinline src="{{ root }}media/{{ g.file }}"></video>{% else %}<img src="{{ root }}media/{{ g.file }}" alt="{{ g.alt or g.caption }}" loading="lazy">{% endif %}{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+    {% endfor %}
+  </section>
+  {% endif %}
   {% if p.links %}<ul class="links">{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
 </article>
 {% endblock %}

@@ -14,7 +14,7 @@ hero: beam-balancing/beam_balance.png
 hero_alt: The beam balancing setup
 hero_caption: The beam balancing setup.
 pipeline:
-  - MPU6050 IMU measures the beam angle
+  - MPU6050 IMU measures the beam angle, cleaned with complementary and low-pass filters
   - PID controller on the TM4C123GH6PM compares it with level
   - Speed commands go to the two BLDC motors
   - The motors push the beam back toward level

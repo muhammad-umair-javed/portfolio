@@ -112,6 +112,12 @@ def load_projects(cfg):
         p["pipeline"] = p.get("pipeline") or []
         p["hero"] = p.get("hero") if media_ok(p.get("hero"), path.name) else None
         p["video"] = p.get("video") if media_ok(p.get("video"), path.name) else None
+        gallery = []
+        for g in p.get("gallery") or []:
+            if media_ok(g.get("file"), path.name):
+                is_video = g["file"].lower().endswith((".mp4", ".webm"))
+                gallery.append({**g, "is_video": is_video})
+        p["gallery"] = gallery
         md.reset()
         p["body_html"] = fix_images(md.convert(body), "../", path.name)
         projects.append(p)
@@ -152,6 +158,10 @@ def main():
     for pl in about.get("platforms", []):
         if not media_ok(pl.get("image"), "about.yml"):
             pl["image"] = None
+
+    for item in about.get("leadership", []):
+        if item.get("image") and not media_ok(item["image"], "about.yml"):
+            item["image"] = None
 
     used_areas = [k for k in cfg["areas"] if any(k in p["areas"] for p in projects)]
     used_contexts = [k for k in cfg["contexts"] if any(k in p["contexts"] for p in projects)]

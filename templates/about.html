@@ -36,6 +36,6 @@
 
 <section class="block">
   <h2>Leadership</h2>
-  {% for l in about.leadership %}{{ entry(l.period, l.role, l.detail) }}{% endfor %}
+  {% for l in about.leadership %}{% call entry(l.period, l.role, l.detail) %}{% if l.image %}<img class="platform-img" src="{{ root }}media/{{ l.image }}" alt="{{ l.image_alt or l.role }}" loading="lazy">{% endif %}{% endcall %}{% endfor %}
 </section>
 {% endblock %}
