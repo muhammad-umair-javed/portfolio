@@ -22,15 +22,18 @@ skills:
 
 awards:
   - title: Hidden Gem Award, National CANSAT Competition
+    certificates: [cansat/hidden_gem_certificate.jpg]
     date: October 2025
     detail: "Held under World Space Week 2025 by SUPARCO. 25 teams competed. I led the team."
   - title: Chief Minister's Honhaar Scholarship
+    certificates: [certificates/honhaar.jpg]
     date: 2024
     detail: "Full tuition waiver for semesters 5 to 8. Awarded to 5 students in the session, I ranked 2nd."
   - title: UET Merit Scholarship
     date: ""
     detail: "Tuition fee waiver, awarded three times for ranking in the top 3 by CGPA in the session."
   - title: LOTTE Scholarship Foundation Scholarship
+    certificates: [certificates/lotte.jpg]
     date: December 2024
     detail: "Two-semester tuition waiver. Awarded to 2 students in the department."
   - title: PM Youth Laptop Scheme
@@ -45,6 +48,7 @@ leadership:
     period: September 2026 to present
     detail: "Leading the final year project at HCRL: robot-to-human object handover on the Dexter 6 Pro."
   - role: Project exhibitor, ICOSST
+    certificates: [certificates/icosst.jpg]
     period: December 2026
     detail: "Demonstrated the Dexter 6 Pro at the International Conference on Open Source Systems and Technologies on behalf of HCRL."
     image: thumbs/icosst.jpg
@@ -53,9 +57,11 @@ leadership:
     period: October 2025
     detail: "Led the team that won the Hidden Gem Award."
   - role: Module Head, CADMAD
+    certificates: [certificates/cadmad.jpg]
     period: March 2024
     detail: "Designed and ran the CAD competition at MechTech '24 for the Mechatronics Club."
   - role: STEM workshop, GC University Lahore
+    certificates: [certificates/stem-workshop.jpg]
     period: February 2024
     detail: "Ran a workshop for intermediate students, representing IET On Campus UET Lahore."
   - role: Class Representative
