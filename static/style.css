@@ -84,8 +84,8 @@ nav a[aria-current] { color: var(--ink); }
 .closing p { margin-top: 10px; color: var(--muted); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.filters button, #motion { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); }
-.filters button:hover, #motion:hover { border-color: var(--muted); }
+.filters button { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); }
+.filters button:hover { border-color: var(--muted); }
 .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* project page */
@@ -142,4 +142,4 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: 
   .hero::after { height: 0; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
-@media print { #bg, nav, #motion { display: none; } .js .reveal { opacity: 1; transform: none; } }
+@media print { #bg, nav { display: none; } .js .reveal { opacity: 1; transform: none; } }
