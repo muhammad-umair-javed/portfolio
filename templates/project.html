@@ -9,14 +9,14 @@
     <p class="deck">{{ p.one_liner }}</p>
   </div>
   {% if p.media %}
-  <div class="wrap media">
+  <div class="wrap"><div class="media{{ ' pairs' if p.media|length in (2, 4) }}">
     {% for m in p.media %}<figure>
-      {% if m.is_video %}<video class="pic" controls preload="metadata" playsinline src="{{ root }}media/{{ m.file }}"></video>
-      {% else %}<a class="zoom" href="{{ root }}media/{{ m.file }}"><img class="pic" src="{{ root }}media/{{ m.file }}" alt="{{ m.alt or m.caption }}" loading="lazy"></a>{% endif %}
+      {% if m.is_video %}<video class="pic" controls preload="{{ 'none' if m.cover else 'metadata' }}" playsinline{% if m.cover %} poster="{{ root }}media/{{ m.cover }}"{% endif %} src="{{ root }}media/{{ m.file }}"></video>
+      {% else %}<a class="zoom" href="{{ root }}media/{{ m.file }}"><img class="pic" src="{{ root }}media/{{ m.cover or m.file }}" alt="{{ m.alt or m.caption }}" loading="lazy"></a>{% endif %}
       {% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}
     </figure>
     {% endfor %}
-  </div>
+  </div></div>
   {% endif %}
   <section class="wrap split">
     <h2>At a glance</h2>
