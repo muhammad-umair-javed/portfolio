@@ -132,7 +132,7 @@
     document.getElementById('count').textContent = shown + (shown === 1 ? ' project' : ' projects');
   }));
 
-  // Project page: click a picture to see all of it.
+  // Pictures and certificates open larger on the same page.
   const zooms = document.querySelectorAll('.zoom');
   if (zooms.length && window.HTMLDialogElement) {
     const box = document.createElement('dialog'), img = new Image(), close = document.createElement('button');
@@ -144,7 +144,7 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       img.src = a.href;
-      img.alt = a.querySelector('img').alt;
+      img.alt = a.dataset.alt || a.querySelector('img').alt;
       box.setAttribute('aria-label', img.alt);
       box.showModal();
     }));

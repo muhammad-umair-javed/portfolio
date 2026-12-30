@@ -99,7 +99,7 @@ def version(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
-LOCAL_FILE = re.compile(r'((?:src|href|poster)=")((?:\.\./)*)((?:media/|assets/[^"/]+\.(?:css|js))[^"?#]*)"')
+LOCAL_FILE = re.compile(r'((?:src|href|poster)=")((?:\.\./)*)((?:(?:cv|resume)\.pdf|media/|assets/[^"/]+\.(?:css|js))[^"?#]*)"')
 
 
 def add_versions(html):
@@ -171,6 +171,12 @@ def load_projects(cfg):
     return projects
 
 
+def keep_certificates(items):
+    """Keeps the certificates that exist. A missing one only hides its link."""
+    for item in items:
+        item["certificates"] = [c for c in item.get("certificates") or [] if (CONTENT / "media" / c["file"]).is_file()]
+
+
 def load_experience(by_slug):
     path = CONTENT / "experience.yml"
     items = load_yaml(path, [])
@@ -209,6 +215,8 @@ def main():
         if item.get("image") and not media_ok(item["image"], "about.yml"):
             item["image"] = None
 
+    keep_certificates(experience + about.get("awards", []) + about.get("leadership", []))
+
     used_areas = [k for k in cfg["areas"] if any(k in p["areas"] for p in projects)]
 
     if OUT.exists():
@@ -218,9 +226,11 @@ def main():
     shutil.copytree(STATIC, OUT / "assets")
     if (CONTENT / "media").exists():
         shutil.copytree(CONTENT / "media", OUT / "media")
-    has_cv = (CONTENT / "cv.pdf").exists()
-    if has_cv:
-        shutil.copy(CONTENT / "cv.pdf", OUT / "cv.pdf")
+    documents = {}
+    for name in ("cv", "resume"):
+        documents[name] = (CONTENT / f"{name}.pdf").exists()
+        if documents[name]:
+            shutil.copy(CONTENT / f"{name}.pdf", OUT / f"{name}.pdf")
     photo = cfg.get("photo")
     photo = photo if photo and media_ok(photo, "site.yml") else None
 
@@ -232,7 +242,8 @@ def main():
     )
     env.globals.update(
         site=cfg,
-        has_cv=has_cv,
+        has_cv=documents["cv"],
+        has_resume=documents["resume"],
         photo=photo,
         updated=datetime.date.today().strftime("%B %Y"),
     )

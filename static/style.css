@@ -96,7 +96,8 @@ nav a[aria-current] { color: var(--ink); }
 /* two or four items: two per row, at the same size as in rows of three */
 .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 712px; }
 .media video { object-fit: contain; background: var(--ink); }
-.zoom { display: block; cursor: zoom-in; }
+.zoom { cursor: zoom-in; }
+.media .zoom { display: block; }
 figcaption { margin-top: 8px; font-size: 15.5px; line-height: 1.4; color: var(--muted); }
 .text { max-width: 40em; }
 .text > * + * { margin-top: 14px; }
