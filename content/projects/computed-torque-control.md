@@ -30,4 +30,4 @@ Computed torque control uses the arm's dynamic model to calculate the joint torq
 
 ## Limits
 
-The controller was tested in simulation, not on the real arm.
+The controller was tested only in simulation, in MATLAB Simulink. It has not run on the real arm.
