@@ -2,6 +2,7 @@
 title: Imitation learning on the SO101 arm
 one_liner: A low-cost arm that learns pick and place from teleoperated demonstrations, using an ACT policy and a single top camera.
 short: A low-cost arm learns pick and place from demonstrations with an ACT policy.
+clip: clips/so101.mp4
 thumb: thumbs/so101-imitation-learning.jpg
 status: complete
 areas: [learning, manipulation]
