@@ -1,16 +1,19 @@
 - role: Research intern
   org: Human-Centered Robotics Lab (HCRL), UET Lahore
   period: July 2026 to September 2026
-  certificates: [certificates/hcrl.jpg]
+  certificates:
+    - {file: certificates/hcrl.jpg, label: internship letter}
   summary: "Worked on the software stack of the lab's 6-DOF collaborative arm, Dexter 6 Pro. Set up its ros2_control interface, including the gripper, and its MoveIt pipeline. Built the vision-guided pick-and-place pipeline and the waypoint teaching pipeline."
   projects:
     - vision-guided-pick-and-place
     - waypoint-teaching-and-ik
 
-- role: Research intern
-  org: BRIDGE, ERASMUS+ CBHE project
+- role: Intern
+  org: HCRL and BRIDGE (Erasmus+ CBHE project), UET Lahore
   period: "July 2026 to August 2026"
-  certificates: [certificates/bridge.jpg, certificates/bridge-2.jpg]
+  certificates:
+    - {file: certificates/bridge-letter.jpg, label: internship letter}
+    - {file: certificates/bridge-bootcamp.jpg, label: bootcamp certificate}
   summary: "Prototyped computed torque control in MATLAB for Dexter 6 Pro. Exported the URDF from SOLIDWORKS, implemented the algorithm in MATLAB and Simulink, and wrote step-by-step manuals for reproducing the workflow on any robot. Helped deliver a Human-Centered Robotics bootcamp to more than 25 participants from 6 institutions."
   projects:
     - computed-torque-control
@@ -18,6 +21,7 @@
 - role: AI intern
   org: ProjectZ
   period: June 2025 to August 2025
-  certificates: [certificates/projectz.jpg]
+  certificates:
+    - {file: certificates/projectz.jpg, label: internship letter}
   summary: "Prototyped computer vision tools with OpenCV, MediaPipe and YOLO: a pattern overlay on 2D images using MiDaS depth estimates, extraction of labelled data from engineering drawings with classical computer vision and OCR, and a hand detection GUI. Also trained a YOLO model to detect when a tennis player is active, and built chatbots using language model APIs and retrieval-augmented generation (RAG). The code belongs to the company and is not published."
   projects: []

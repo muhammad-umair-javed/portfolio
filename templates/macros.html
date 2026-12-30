@@ -16,7 +16,7 @@
     <h3>{{ what }}</h3>
     {% if detail %}<p>{{ detail }}</p>{% endif %}
     {{ caller() if caller else '' }}
-    {% if certificates %}<ul class="links">{% for c in certificates %}<li><a class="zoom" href="{{ root }}media/{{ c }}" data-alt="Certificate: {{ what }}">View certificate{{ ' ' ~ loop.index if certificates|length > 1 }}</a></li>{% endfor %}</ul>{% endif %}
+    {% if certificates %}<ul class="links">{% for c in certificates %}<li><a class="zoom" href="{{ root }}media/{{ c.file }}" data-alt="{{ c.label|capitalize }}: {{ what }}">View {{ c.label }}</a></li>{% endfor %}</ul>{% endif %}
   </div>
   {% if image %}<img class="pic" width="640" height="480" src="{{ root }}media/{{ image }}" alt="{{ alt }}" loading="lazy">{% endif %}
 </div>

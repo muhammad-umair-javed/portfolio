@@ -174,7 +174,7 @@ def load_projects(cfg):
 def keep_certificates(items):
     """Keeps the certificates that exist. A missing one only hides its link."""
     for item in items:
-        item["certificates"] = [c for c in item.get("certificates") or [] if (CONTENT / "media" / c).is_file()]
+        item["certificates"] = [c for c in item.get("certificates") or [] if (CONTENT / "media" / c["file"]).is_file()]
 
 
 def load_experience(by_slug):
