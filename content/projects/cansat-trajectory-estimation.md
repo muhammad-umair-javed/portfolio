@@ -6,7 +6,7 @@ period: October 2025
 areas: [estimation]
 contexts: [competition]
 featured: true
-order: 5
+order: 6
 period: 2025
 platform: CanSat with an MPU6050 IMU
 tools: [Python, Kalman filter, matplotlib, Tkinter, serial communication]

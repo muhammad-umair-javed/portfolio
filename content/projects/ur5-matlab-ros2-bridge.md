@@ -6,7 +6,7 @@ period: Spring 2026
 areas: [control, manipulation]
 contexts: [coursework]
 featured: true
-order: 3
+order: 5
 platform: UR5, simulated in Gazebo
 tools: [MATLAB, Simulink, Robotics System Toolbox, ROS 2 Humble, Gazebo]
 role: "Group project for the Robotics course (MCT352L). I built the MATLAB side and the MATLAB to ROS 2 communication pipeline. Teammates did the error analysis and wrote the report."
