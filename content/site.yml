@@ -1,11 +1,23 @@
 name: Muhammad Umair Javed
 title: Muhammad Umair Javed, Robotics
-description: Human-robot collaboration, manipulation and robot learning. Projects by Muhammad Umair Javed, Mechatronics and Control Engineering student at UET Lahore.
+description: Robot manipulation and robot learning. Projects by Muhammad Umair Javed, Mechatronics and Control Engineering student at UET Lahore.
 
-intro:
-  - "I work on human-robot collaboration. I am a final-year Mechatronics and Control Engineering student at the University of Engineering and Technology (UET), Lahore, and I build manipulation and perception systems in ROS 2 and test them on real arms."
-  - "My current work is robot-to-human object handover on a 6-DOF collaborative arm. It works for the cases I planned for. I want to study learning-based methods, including vision-language-action (VLA) models, so that a robot can adapt to different objects, hand poses and people who are not ready to receive, while staying safe."
-  - "I am looking for research positions and graduate study in robotics."
+# Home page opening: the large line, then the smaller one.
+statement: "I want robot arms to learn tasks from examples, not only from hand-written code."
+intro: "I am a final-year Mechatronics and Control Engineering student at UET Lahore, building manipulation systems in ROS 2 and testing them on real arms. Next, I want to study learning-based manipulation, including vision-language-action (VLA) models."
+
+# Short list on the home page.
+highlights:
+  - when: 2023 to 2027
+    what: BS Mechatronics and Control Engineering, UET Lahore. CGPA 3.86 out of 4.00
+  - when: "2026"
+    what: Research intern, Human-Centered Robotics Lab, UET Lahore
+  - when: "2025"
+    what: Hidden Gem Award, National CANSAT Competition
+
+# Home page closing.
+closing: Looking for research positions and graduate study in robotics
+closing_text: "If my work fits your lab, I would be glad to hear from you."
 
 # Fill these in. Empty values are hidden on the site.
 email: "muhammad.umair.javed.mct@gmail.com"

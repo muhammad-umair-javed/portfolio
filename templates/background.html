@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import entry, contact with context %}
+{% block title %}Background | {{ site.name }}{% endblock %}
+{% block description %}Experience, education, awards and skills of {{ site.name }}.{% endblock %}
+{% block content %}
+<div class="wrap page"><h1>Background</h1></div>
+<section class="wrap split">
+  <h2>Experience</h2>
+  <div>
+    {% for e in experience %}{% call entry(e.period, e.role ~ ', ' ~ e.org, e.summary) %}
+    {% if e.project_objs %}<ul class="links">{% for p in e.project_objs %}<li><a href="{{ root }}projects/{{ p.slug }}.html">{{ p.title }}</a></li>{% endfor %}</ul>{% endif %}
+    {% endcall %}{% endfor %}
+  </div>
+</section>
+<section class="wrap split">
+  <h2>Education</h2>
+  <div>{% for e in about.education %}{{ entry(e.period, e.degree, e.school ~ ('. ' ~ e.note if e.note else '')) }}{% endfor %}</div>
+</section>
+<section class="wrap split">
+  <h2>Awards</h2>
+  <div>{% for a in about.awards %}{{ entry(a.date, a.title, a.detail) }}{% endfor %}</div>
+</section>
+<section class="wrap split">
+  <h2>Leadership</h2>
+  <div>{% for l in about.leadership %}{{ entry(l.period, l.role, l.detail, l.image, l.image_alt or l.role) }}{% endfor %}</div>
+</section>
+<section class="wrap split">
+  <h2>Robots I work with</h2>
+  <div>{% for pl in about.platforms %}{{ entry(pl.name, '', pl.text, pl.image, pl.name) }}{% endfor %}</div>
+</section>
+<section class="wrap split">
+  <h2>Skills</h2>
+  <div>{% for group, items in about.skills.items() %}<div class="line"><p class="when">{{ group }}</p><p>{{ items|join(', ') }}</p></div>
+  {% endfor %}</div>
+</section>
+{% endblock %}

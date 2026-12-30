@@ -1,7 +1,9 @@
 ---
 title: Computed torque control of the Dexter 6 Pro
 one_liner: A model of the lab's 6-DOF arm in Simscape Multibody, built from its CAD export, with computed torque control in MATLAB and Simulink.
+short: Model-based torque control of a 6-DOF arm, tested in Simulink.
 status: simulation
+period: July 2026 to August 2026
 areas: [control, manipulation]
 contexts: [bridge]
 featured: false
@@ -30,4 +32,4 @@ Computed torque control uses the arm's dynamic model to calculate the joint torq
 
 ## Limits
 
-The controller was tested in simulation, not on the real arm.
+The controller was tested only in simulation, in MATLAB Simulink. It has not run on the real arm.

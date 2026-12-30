@@ -1,20 +1,35 @@
 {% extends "base.html" %}
 {% from "macros.html" import row, contact with context %}
 {% block content %}
-<section class="intro">
-  <div>
+<section class="hero">
+  <div class="pin">
+    {% if photo %}<img class="portrait" src="{{ root }}media/{{ photo }}" alt="Portrait of {{ site.name }}" width="210" height="210">{% endif %}
     <h1>{{ site.name }}</h1>
-    {% for para in site.intro %}<p class="lead">{{ para }}</p>
-    {% endfor %}
+    <p class="statement">{{ site.statement }}</p>
+    <p class="intro">{{ site.intro }}</p>
     {{ contact(site, has_cv, root) }}
   </div>
-  {% if photo %}<img class="portrait" src="{{ root }}media/{{ photo }}" alt="Portrait of {{ site.name }}" width="128" height="128">{% endif %}
 </section>
-<section class="block">
-  <h2>Selected work</h2>
-  <ol class="index">
-    {% for p in featured %}{{ row(p) }}{% endfor %}
-  </ol>
-  <p class="more"><a href="{{ root }}projects.html">See all projects</a></p>
+<section class="wrap split" id="projects">
+  <h2 class="reveal">Selected projects</h2>
+  <div>
+    <ol class="rows">
+      {% for p in featured %}{{ row(p) }}{% endfor %}
+    </ol>
+    <p class="more"><a href="{{ root }}projects.html">See all projects</a></p>
+  </div>
+</section>
+<section class="wrap split" id="background">
+  <h2 class="reveal">Background</h2>
+  <div class="reveal">
+    {% for h in site.highlights %}<div class="line"><p class="when">{{ h.when }}</p><p>{{ h.what }}</p></div>
+    {% endfor %}
+    <p class="more"><a href="{{ root }}background.html">See experience and awards</a></p>
+  </div>
+</section>
+<section class="wrap closing reveal">
+  <h2>{{ site.closing }}</h2>
+  <p>{{ site.closing_text }}</p>
+  {{ contact(site, has_cv, root) }}
 </section>
 {% endblock %}

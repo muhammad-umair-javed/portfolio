@@ -65,19 +65,31 @@ IMG_RE = re.compile(
 )
 
 
-def fix_images(html, root, where):
-    """Turns lone markdown images into figures and drops ones with no file."""
+def pull_images(html, where):
+    """Takes lone markdown images out of the text and returns them for the media grid."""
+    found = []
 
     def repl(m):
         src, alt = m.group("src"), m.group("alt")
-        if src.startswith("media/"):
-            if not media_ok(src[len("media/"):], where):
-                return ""
-            src = root + src
-        caption = f"<figcaption>{alt}</figcaption>" if alt else ""
-        return f'<figure><img src="{src}" alt="{alt}" loading="lazy">{caption}</figure>'
+        rel = src[len("media/"):] if src.startswith("media/") else src
+        if media_ok(rel, where):
+            found.append({"file": rel, "caption": alt, "alt": alt})
+        return ""
 
-    return IMG_RE.sub(repl, html)
+    return IMG_RE.sub(repl, html), found
+
+
+# These headings are shown in full. All others go under "Technical details".
+MAIN_SECTIONS = ("what it does", "result", "limits", "what i want to investigate next")
+
+
+def split_sections(html):
+    """Splits a project's text at its h2 headings into shown and folded sections."""
+    parts = re.split(r"<h2[^>]*>(.*?)</h2>", html)
+    sections = [{"title": "", "html": parts[0]}] if parts[0].strip() else []
+    sections += [{"title": t, "html": h} for t, h in zip(parts[1::2], parts[2::2])]
+    main = [s for s in sections if not s["title"] or s["title"].lower() in MAIN_SECTIONS]
+    return main, [s for s in sections if s not in main]
 
 
 def split_frontmatter(text, name):
@@ -112,14 +124,22 @@ def load_projects(cfg):
         p["pipeline"] = p.get("pipeline") or []
         p["hero"] = p.get("hero") if media_ok(p.get("hero"), path.name) else None
         p["video"] = p.get("video") if media_ok(p.get("video"), path.name) else None
-        gallery = []
-        for g in p.get("gallery") or []:
-            if media_ok(g.get("file"), path.name):
-                is_video = g["file"].lower().endswith((".mp4", ".webm"))
-                gallery.append({**g, "is_video": is_video})
-        p["gallery"] = gallery
+        p["thumb"] = p.get("thumb") if media_ok(p.get("thumb"), path.name) else p["hero"]
+        p["clip"] = p.get("clip") if media_ok(p.get("clip"), path.name) else None
         md.reset()
-        p["body_html"] = fix_images(md.convert(body), "../", path.name)
+        html, body_images = pull_images(md.convert(body), path.name)
+        p["main"], p["details"] = split_sections(html)
+        media = []
+        if p["video"]:
+            media.append({"file": p["video"], "caption": p.get("video_caption")})
+        if p["hero"]:
+            media.append({"file": p["hero"], "caption": p.get("hero_caption"), "alt": p.get("hero_alt")})
+        media += body_images
+        media += [g for g in p.get("gallery") or [] if media_ok(g.get("file"), path.name)]
+        for m in media:
+            m["caption"] = (m.get("caption") or "").rstrip(".")
+            m["is_video"] = m["file"].lower().endswith((".mp4", ".webm"))
+        p["media"] = media
         projects.append(p)
     projects.sort(key=lambda p: (not p.get("featured", False), p.get("order", 100), p["title"]))
     return projects
@@ -164,7 +184,6 @@ def main():
             item["image"] = None
 
     used_areas = [k for k in cfg["areas"] if any(k in p["areas"] for p in projects)]
-    used_contexts = [k for k in cfg["contexts"] if any(k in p["contexts"] for p in projects)]
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -202,11 +221,15 @@ def main():
     featured = [p for p in projects if p.get("featured")][:4]
     render("index.html", "index.html", active="home", featured=featured)
     render("projects.html", "projects.html", active="projects", projects=projects,
-           used_areas=used_areas, used_contexts=used_contexts)
-    render("experience.html", "experience.html", active="experience", experience=experience)
-    render("about.html", "about.html", active="about", about=about)
-    for p in projects:
-        render("project.html", f"projects/{p['slug']}.html", active="projects", p=p)
+           used_areas=used_areas)
+    render("background.html", "background.html", active="background", experience=experience, about=about)
+    for old in ("experience.html", "about.html"):  # keep old links working
+        (OUT / old).write_text('<!doctype html><meta charset="utf-8"><title>Moved</title>'
+                               '<meta http-equiv="refresh" content="0; url=background.html">'
+                               '<a href="background.html">This page has moved</a>', encoding="utf-8")
+    for i, p in enumerate(projects):
+        render("project.html", f"projects/{p['slug']}.html", active="projects", p=p,
+               next=projects[(i + 1) % len(projects)])
 
     print(f"Built {len(projects)} projects into {OUT.relative_to(ROOT)}/")
     if warnings:

@@ -1,6 +1,7 @@
 ---
 title: Waypoint teaching and straight-line motion
 one_liner: Record waypoints by hand-guiding the arm, then replay them as straight-line motions through MoveIt.
+short: Guide the arm by hand, save the points, and replay them as straight lines.
 status: complete
 period: August 2026
 areas: [manipulation, control]

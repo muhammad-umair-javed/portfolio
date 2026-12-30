@@ -8,7 +8,7 @@
 
 - role: Research intern
   org: BRIDGE, ERASMUS+ CBHE project
-  period: "August 2026"
+  period: "July 2026 to August 2026"
   summary: "Prototyped computed torque control in MATLAB for Dexter 6 Pro. Exported the URDF from SOLIDWORKS, implemented the algorithm in MATLAB and Simulink, and wrote step-by-step manuals for reproducing the workflow on any robot. Helped deliver a Human-Centered Robotics bootcamp to more than 25 participants from 6 institutions."
   projects:
     - computed-torque-control

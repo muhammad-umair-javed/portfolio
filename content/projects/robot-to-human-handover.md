@@ -1,13 +1,15 @@
 ---
 title: Robot-to-human object handover
 one_liner: The Dexter 6 Pro picks up a box and hands it to a person, using a depth camera to find the box and the hand. Built and tested in simulation and on the real arm.
+short: A 6-DOF arm finds an open hand with a depth camera and brings an object to it.
+clip: clips/handover.mp4
+thumb: clips/handover.jpg
 status: ongoing
-period: September 2026 to Present
+period: September 2026 to present
 areas: [manipulation, perception]
 contexts: [fyp]
 featured: true
-order: 1
-period: July 2026 to present
+order: 2
 platform: Dexter 6 Pro with an Intel RealSense D435i depth camera
 tools: [ROS 2 Humble, Gazebo Fortress, MoveIt 2, MoveIt Task Constructor, MoveIt Servo, Ruckig, ros2_control, AprilTag, MediaPipe, C++, Python]
 role: Team lead of the final year project. I am responsible for perception and handover, and implemented the pipeline in simulation and on the arm.

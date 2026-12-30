@@ -2,38 +2,56 @@
 {% block title %}{{ p.title }} | {{ site.name }}{% endblock %}
 {% block description %}{{ p.one_liner }}{% endblock %}
 {% block content %}
-<article class="project">
-  <p class="crumb"><a href="{{ root }}projects.html">Projects</a></p>
-  <h1>{{ p.title }}</h1>
-  <p class="deck">{{ p.one_liner }}</p>
-  <dl class="spec">
-    <div><dt>Status</dt><dd>{{ site.statuses[p.status] }}</dd></div>
-    {% if p.period %}<div><dt>Period</dt><dd>{{ p.period }}</dd></div>{% endif %}
-    {% if p.contexts %}<div><dt>Context</dt><dd>{% for c in p.contexts %}{{ site.contexts[c] }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-    {% if p.role %}<div><dt>My role</dt><dd>{{ p.role }}</dd></div>{% endif %}
-    {% if p.platform %}<div><dt>Platform</dt><dd>{{ p.platform }}</dd></div>{% endif %}
-    {% if p.tools %}<div><dt>Tools</dt><dd>{{ p.tools|join(', ') }}</dd></div>{% endif %}
-  </dl>
-  {% if p.hero %}<figure class="hero"><img src="{{ root }}media/{{ p.hero }}" alt="{{ p.hero_alt or p.title }}">{% if p.hero_caption %}<figcaption>{{ p.hero_caption }}</figcaption>{% endif %}</figure>{% endif %}
-  {% if p.video %}<figure><video controls preload="metadata" playsinline src="{{ root }}media/{{ p.video }}"></video>{% if p.video_caption %}<figcaption>{{ p.video_caption }}</figcaption>{% endif %}</figure>{% endif %}
-  {% if p.pipeline %}
-  <section>
-    <h2>System outline</h2>
-    <ol class="flow">
-      {% for step in p.pipeline %}<li>{{ step }}</li>
-      {% endfor %}
-    </ol>
-    {% if p.pipeline_note %}<p class="note">{{ p.pipeline_note }}</p>{% endif %}
-  </section>
-  {% endif %}
-  <div class="body">{{ p.body_html|safe }}</div>
-  {% if p.gallery %}
-  <section>
-    <h2>More from this project</h2>
-    {% for g in p.gallery %}<figure>{% if g.is_video %}<video controls preload="metadata" playsinline src="{{ root }}media/{{ g.file }}"></video>{% else %}<img src="{{ root }}media/{{ g.file }}" alt="{{ g.alt or g.caption }}" loading="lazy">{% endif %}{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+<article>
+  <div class="wrap page">
+    <p class="crumb"><a href="{{ root }}projects.html">All projects</a></p>
+    <h1>{{ p.title }}</h1>
+    <p class="deck">{{ p.one_liner }}</p>
+  </div>
+  {% if p.media %}
+  <div class="wrap media">
+    {% for m in p.media %}<figure>
+      {% if m.is_video %}<video class="pic" controls preload="metadata" playsinline src="{{ root }}media/{{ m.file }}"></video>
+      {% else %}<a class="zoom" href="{{ root }}media/{{ m.file }}"><img class="pic" src="{{ root }}media/{{ m.file }}" alt="{{ m.alt or m.caption }}" loading="lazy"></a>{% endif %}
+      {% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}
+    </figure>
     {% endfor %}
+  </div>
+  {% endif %}
+  <section class="wrap split">
+    <h2>At a glance</h2>
+    <div>
+      <div class="line"><p class="when">Status</p><p>{{ site.statuses[p.status] }}{% if p.period %}, {{ p.period }}{% endif %}</p></div>
+      {% if p.role %}<div class="line"><p class="when">My role</p><p>{{ p.role }}</p></div>{% endif %}
+      {% if p.platform %}<div class="line"><p class="when">Platform</p><p>{{ p.platform }}</p></div>{% endif %}
+      {% if p.tools %}<div class="line"><p class="when">Tools</p><p>{{ p.tools|join(', ') }}</p></div>{% endif %}
+    </div>
+  </section>
+  {% for s in p.main %}
+  <section class="wrap split">
+    <h2>{{ s.title|safe }}</h2>
+    <div class="text">{{ s.html|safe }}</div>
+  </section>
+  {% endfor %}
+  {% if p.pipeline or p.details %}
+  <section class="wrap split">
+    <h2>Technical details</h2>
+    <details>
+      <summary>Show how it was built</summary>
+      <div class="text">
+        {% if p.pipeline %}<h3>System outline</h3>
+        <ol>{% for step in p.pipeline %}<li>{{ step }}</li>{% endfor %}</ol>
+        {% if p.pipeline_note %}<p>{{ p.pipeline_note }}</p>{% endif %}{% endif %}
+        {% for s in p.details %}<h3>{{ s.title|safe }}</h3>
+        {{ s.html|safe }}{% endfor %}
+      </div>
+    </details>
   </section>
   {% endif %}
-  {% if p.links %}<ul class="links">{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
+  <div class="wrap next">
+    {% if p.links %}<ul class="links">{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
+    <p>Next project</p>
+    <a href="{{ root }}projects/{{ next.slug }}.html">{{ next.title }}</a>
+  </div>
 </article>
 {% endblock %}

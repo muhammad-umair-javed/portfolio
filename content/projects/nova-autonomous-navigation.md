@@ -1,6 +1,9 @@
 ---
 title: Autonomous navigation with 3D obstacle avoidance
 one_liner: A differential-drive robot that maps its surroundings and navigates on its own in Gazebo, using Nav2 and a depth camera for 3D obstacle avoidance.
+short: A mobile robot maps a building and avoids obstacles in 3D, in simulation.
+clip: clips/nova.mp4
+thumb: clips/nova.jpg
 status: simulation
 period: April 2026 to May 2026
 areas: [navigation, perception]
